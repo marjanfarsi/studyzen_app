@@ -1,0 +1,34 @@
+<html>
+<head>
+    <title>Quick API Test</title>
+</head>
+<body>
+    <h1>Student Chaos Manager - API Test</h1>
+    <button onclick="testAPI()">Test Backend Connection</button>
+    <div id="result"></div>
+    
+    <script>
+        async function testAPI() {
+            const result = document.getElementById('result');
+            result.innerHTML = 'Testing...';
+            
+            try {
+                const response = await fetch('http://localhost:5001/api/tasks');
+                const data = await response.json();
+                
+                if (data && data.length > 0) {
+                    result.innerHTML = `<h2 style="color: green;">SUCCESS! Backend is working!</h2>
+                        <p>Found ${data.length} tasks</p>
+                        <p>First task: ${data[0].title}</p>
+                        <p style="color: blue;">The backend is working perfectly. The issue is with the React frontend.</p>`;
+                } else {
+                    result.innerHTML = '<h2 style="color: orange;">Backend connected but no tasks found</h2>';
+                }
+            } catch (error) {
+                result.innerHTML = `<h2 style="color: red;">ERROR: ${error.message}</h2>
+                    <p>Backend might not be running on port 5001</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
